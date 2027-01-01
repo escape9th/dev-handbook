@@ -1,0 +1,23 @@
+/* Keep the original desktop sidebar; provide a native expandable TOC on phones. */
+.mobile-toc{display:none}
+a:focus-visible,summary:focus-visible{outline:3px solid #79c0ff;outline-offset:3px}
+@media(max-width:900px){
+  .wrap{display:block}
+  nav{display:none}
+  .mobile-toc{display:block;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin:0 0 18px}
+  .mobile-toc summary{font-weight:600;cursor:pointer}
+  .mobile-toc-links{display:grid;gap:8px;margin-top:12px}
+  .mobile-toc-links a{color:#79c0ff;text-decoration:none;padding:4px 0}
+  .chapter{overflow-wrap:anywhere}
+  .chapter table{display:block;max-width:100%;overflow-x:auto}
+  .step p{min-width:0}
+}
+@media(max-width:480px){
+  main{padding:20px 12px 60px}
+  h1{font-size:28px}
+  .chapter{padding:16px 12px 14px}
+  .chapter>h2{font-size:19px;gap:8px}
+  .goal{padding-left:0}
+  .step{gap:8px;padding-left:0}
+  pre{white-space:pre;max-width:100%;overflow:auto}
+}
