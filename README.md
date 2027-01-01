@@ -19,11 +19,26 @@
 ## 怎么看
 
 ```bash
-git clone <this-repo>
+git clone https://github.com/escape9th/dev-handbook.git
+cd dev-handbook
 # 然后直接双击 index.html，或用浏览器打开
 ```
 
-不需要装任何东西，纯静态页面。
+不需要装任何东西，纯静态页面。总目录支持章节关键词搜索，手机阅读时可展开本章目录。
+
+### 生成可部署网站（维护者）
+
+```bash
+python tools/build_site.py
+python tools/check_links.py --root site-output
+python -m http.server 8080 --directory site-output
+```
+
+在浏览器打开 `http://localhost:8080` 预览。输出只包含目录页、章节网页、CSS/JS 与图片，不会把构建工具或仓库配置放进网站。如果输出目录已存在，使用 `--output` 指定新目录。
+
+GitHub Pages 工作流为**手动触发**：先检查截图等发布内容，再到仓库 Settings → Pages 将 Source 设为 GitHub Actions；在 Actions → Publish handbook to GitHub Pages 中选择 main 并点击 Run workflow。工作流会校验链接，通过后上传站点；它不会在合并 PR 时自动上线。
+
+可选浏览器回归测试（先 `pip install playwright` 和 `python -m playwright install chromium`）：`python tools/browser_smoke.py --root site-output`，检查手机和桌面布局、搜索与章节锚点。
 
 ## 目录结构
 

@@ -3,3 +3,4 @@ __pycache__/
 .edgeprofile/
 _scene.html
 .DS_Store
+/site-output/

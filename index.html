@@ -13,7 +13,7 @@
   .sub{color:var(--dim);font-size:17px;margin-bottom:14px}
   .banner{background:#12233a;border-left:4px solid var(--accent);padding:14px 18px;border-radius:9px;
     font-size:14px;margin:26px 0 44px;color:#c9d1d9}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:20px}
   a.card{display:block;background:var(--panel);border:1px solid var(--border);border-radius:14px;
     padding:24px;text-decoration:none;color:inherit;transition:.18s;position:relative}
   a.card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 12px 28px #0006}
@@ -31,6 +31,18 @@
   .soon li{margin:5px 0}
   footer{margin-top:56px;color:var(--dim);font-size:13px;border-top:1px solid var(--border);padding-top:20px}
   code{background:#22272e;padding:2px 7px;border-radius:5px;font-size:13px;font-family:ui-monospace,Consolas,monospace;color:#79c0ff}
+  [hidden]{display:none!important}
+  a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #79c0ff;outline-offset:3px}
+  .learning-path{margin:24px 0 30px;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px}
+  .learning-path h2{font-size:19px;margin:0 0 10px}
+  .learning-path ol{display:flex;flex-wrap:wrap;gap:8px 18px;padding-left:22px;margin-bottom:0}
+  .learning-path a{color:#79c0ff;text-decoration:none}
+  .search{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+  .search label{width:100%;font-weight:600}
+  .search input{min-width:0;flex:1;font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:10px 12px}
+  .search button{font:inherit;background:var(--panel);color:var(--text);border:1px solid var(--border);padding:10px 14px;border-radius:8px;cursor:pointer}
+  .search p{color:var(--dim);width:100%;margin:0;font-size:13px}
+  @media(max-width:480px){.page{padding:30px 14px 60px}h1{font-size:32px}.card{padding:18px!important}.banner{margin-bottom:24px}.learning-path{padding:14px}}
 </style>
 </head>
 <body>
@@ -39,9 +51,25 @@
   <p class="sub">新人最容易卡住的那些操作 · 每一步都标出「点哪里 / 敲什么」</p>
   <div class="banner">
     🎯 目标：把「教程里一句话带过、但新手就是会卡住」的地方，用<strong>真实截图 + 编号步骤</strong>讲清楚。
-    绿色标记 = 本机真实执行；黄色标记 = 示例输出（本机未装该软件）。
+    绿色标记 = 本机真实执行；黄色标记 = 示例输出；紫色标记 = 真实与示例混合。
   </div>
 
+  <section class="learning-path" aria-labelledby="path-title">
+    <h2 id="path-title">零基础不知道从哪学？推荐顺序</h2>
+    <ol>
+      <li><a href="cli/index.html">命令行</a></li><li><a href="github/index.html">GitHub</a></li>
+      <li><a href="network/index.html">网络</a></li><li><a href="web/index.html">Web</a></li>
+      <li><a href="sql/index.html">SQL</a></li><li><a href="redis/index.html">Redis</a></li>
+      <li><a href="docker/index.html">Docker</a></li><li><a href="server/index.html">服务器部署</a></li>
+      <li><a href="workflow/index.html">完整开发流程</a></li>
+    </ol>
+  </section>
+  <div class="search" id="chapter-search-box" hidden>
+    <label for="chapter-search">查找章节</label>
+    <input id="chapter-search" type="search" placeholder="例如：TCP、Docker、JOIN、SSH" autocomplete="off">
+    <button type="button" id="clear-search">清空</button>
+    <p id="search-status" role="status" aria-live="polite"></p>
+  </div>
   <div class="grid">
     <a class="card" href="github/index.html">
       <div class="ico">🐙</div>
@@ -107,6 +135,7 @@
     </a>
   </div>
 
+  <p id="no-chapters" hidden>没有匹配的章节。试试其他关键词，或者清空搜索查看全部。</p>
   <div class="soon">
     <h3>计划中</h3>
     <ul>
@@ -124,5 +153,6 @@
     每章一个 <code>index.html</code> + <code>shots/</code> · 生成脚本在 <code>tools/</code> · 变更记录见 <code>CHANGELOG.md</code>
   </footer>
 </div>
+<script src="assets/search.js" defer></script>
 </body>
 </html>

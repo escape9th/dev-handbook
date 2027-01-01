@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """CI: verify that every local link and image referenced by the pages actually exists."""
+import argparse
 import pathlib
 import re
 import sys
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-SKIP_DIRS = {".git", ".edgeprofile", "node_modules", "tools", "__pycache__"}
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--root", type=pathlib.Path, default=pathlib.Path(__file__).resolve().parent.parent)
+ROOT = parser.parse_args().root.resolve()
+SKIP_DIRS = {".git", ".edgeprofile", "node_modules", "tools", "__pycache__", "site-output"}
 
 errors = []
 pages = 0
